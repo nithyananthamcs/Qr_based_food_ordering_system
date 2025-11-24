@@ -1,0 +1,13 @@
+{% extends 'orders/base.html' %}
+{% block title %}Order Success{% endblock %}
+{% block content %}
+<h1>Order #{{ order.id }} Placed!</h1>
+<p>Table: {{ order.table.name }}</p>
+<ul>
+  {% for item in order.orderitem_set.all %}
+    <li>{{ item.menu_item.name }} x {{ item.quantity }}</li>
+  {% endfor %}
+</ul>
+<p>Total: ${{ order.total_amount }}</p>
+<a class="btn btn-primary" href="{% url 'orders:home' %}">Back to Home</a>
+{% endblock %}

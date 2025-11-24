@@ -1,0 +1,99 @@
+{% extends 'orders/base.html' %}
+{% block title %}Your Cart{% endblock %}
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(135deg, #ffe6cc, #ffffff);
+  }
+  .cart-card {
+    border-radius: 15px;
+    background: white;
+  }
+  .table-name-badge {
+    background: #007bff;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+</style>
+
+<div class="container my-4">
+
+  {% if table_name %}
+  <div class="text-center mb-3">
+    <span class="table-name-badge">
+      🪑 Table: {{ table_name }}
+    </span>
+  </div>
+  {% endif %}
+
+  <h2 class="mb-4 text-center fw-bold">🛒 Your Cart</h2>
+
+  
+  <form method="POST" action="{% url 'orders:update_cart' %}">
+    {% csrf_token %}
+
+    <div class="card cart-card shadow-lg p-4">
+
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Item</th>
+            <th>Table</th>
+            <th style="width: 120px;">Qty</th>
+            <th style="width: 150px;">Subtotal</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for i in items %}
+          <tr>
+            <td class="fw-semibold">{{ i.item.name }}</td>
+
+            
+            <td class="fw-bold text-primary">{{ i.table_name }}</td>
+
+            <td>
+              <input 
+                type="number"
+                min="1"
+                name="qty_{{ i.item.id }}"
+                value="{{ i.qty }}"
+                class="form-control text-center"
+                style="width: 80px;">
+            </td>
+
+            <td class="fw-bold">₹{{ i.subtotal }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+
+      <div class="text-end mt-4">
+        <h3 class="fw-bold">Total: ₹{{ total }}</h3>
+
+        
+        <button type="submit" class="btn btn-primary btn-lg mt-3">
+          Update Cart
+        </button>
+
+      </div>
+
+    </div>
+  </form>
+
+  
+  <form method="POST" action="{% url 'orders:checkout' %}" class="text-end mt-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success btn-lg">
+      Checkout
+    </button>
+  </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'orders/base.html' %}
+{% block title %}Home — QR Food{% endblock %}
+{% block content %}
+<h1 class="mb-4">Available Tables</h1>
+<div class="row">
+  {% for t in tables %}
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ t.name }}</h5>
+          <a class="btn btn-primary" href="{% url 'orders:menu_by_table' token=t.token %}">Open Menu</a>
+          <p class="small text-muted mt-2">
+            Link: {{ request.scheme }}://{{ request.get_host }}{% url 'orders:menu_by_table' token=t.token %}
+          </p>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No tables available. Set up tables in admin.</p>
+  {% endfor %}
+</div>
+{% endblock %}
